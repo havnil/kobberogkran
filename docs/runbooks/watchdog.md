@@ -52,7 +52,9 @@ build, built-output check, offline link check).
 - It never pushes to `main` and never touches secrets, DNS or Cloudflare.
 
 Auto-merge (`auto-merge.yml`): a PR opened by `claude[bot]` with the `auto-fix` label
-is approved by the workflow and merges by itself once `ci` is green, **unless** it touches content
+is queued for auto-merge and merges by itself once `ci` is green **and you have approved it**
+(only the code owner's approval counts, see [github-setup.md](github-setup.md) section 3),
+**unless** it touches content
 (`src/content/`, `public/images/`, `public/admin/`, `brand/`, or media anywhere under
 `public/` such as `favicon.svg`) or the agent's own guardrails (`CLAUDE.md`, `AGENTS.md`,
 `.claude/`, `scripts/automerge/`, `scripts/watchdog/`, `.github/prompts/`,
@@ -60,8 +62,8 @@ is approved by the workflow and merges by itself once `ci` is green, **unless** 
 workflows, `wrangler.jsonc`, and the safety-critical code: `scripts/`, `migrations/`,
 `src/server/`, `src/pages/api/`, `src/lib/lansering.ts`, `src/i18n/ui.ts`, `src/worker.ts`,
 `src/middleware.ts`, `public/_headers`). If it does, the label is removed, a comment
-lists the blocked files, and `needs-human` is added. The `main` ruleset requires that approval,
-so the agent can't merge a PR by any other route. You get a GitHub notification for
+lists the blocked files, and `needs-human` is added. The `main` ruleset requires a code
+owner's approval, so neither the agent nor the workflow can merge a PR without you. You get a GitHub notification for
 every merge. To undo one, see [rollback.md](rollback.md).
 
 ## Labels

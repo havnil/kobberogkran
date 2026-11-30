@@ -94,6 +94,10 @@ touches content, the `auto-merge` workflow removes the `auto-fix` label, comment
 the blocked files, and adds `needs-human`. PRs started with `@claude` are never
 auto-merged.
 
+Only the owner's approval counts (`.github/CODEOWNERS` plus *Require review from Code Owners*
+in the `main` ruleset). So an eligible `auto-fix` PR is queued for auto-merge but still waits for
+the owner to approve it, then merges by itself. The workflow's own approval doesn't count.
+
 ## Launch gate
 
 `npm run build` ends with `scripts/check-launch.mjs`. Placeholders (`PLASSHOLDER`, `[EN] `,

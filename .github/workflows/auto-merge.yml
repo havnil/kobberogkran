@@ -1,15 +1,15 @@
-# Auto-merges technical-only fixes from the watchdog agent once the required `ci` check
-# passes. A PR that touches content (or the agent's own guardrails) loses `auto-fix`,
+# Queues technical-only fixes from the watchdog agent for auto-merge. They merge once the
+# required `ci` check passes and the owner has approved: the `main` ruleset requires a code
+# owner's review (.github/CODEOWNERS), so this workflow's own approval doesn't count. A PR that touches content (or the agent's own guardrails) loses `auto-fix`,
 # gets `needs-human`, and waits for a human.
 #
 # pull_request_target runs this file and scripts/automerge/classify.mjs from the BASE
 # branch, so a PR cannot weaken its own check. No PR code is checked out or executed.
 #
-# The repo itself enforces this too: the `main` ruleset requires one approval, dismisses
-# it on every push, and requires the last push to be approved by someone else. This
-# workflow gives that approval (as github-actions[bot]) only after classify.mjs passes,
-# so claude[bot] cannot merge its own PR by any other route. That needs
-# "Allow GitHub Actions to approve pull requests" (docs/runbooks/github-setup.md).
+# The repo itself enforces this too: the `main` ruleset requires a code owner's approval,
+# dismisses it on every push, and requires the last push to be approved by someone else.
+# This workflow still approves (as github-actions[bot]) after classify.mjs passes, which
+# records that the classifier passed; it no longer satisfies the rule on its own.
 name: Auto-merge
 
 on:

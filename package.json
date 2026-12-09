@@ -17,11 +17,11 @@
     "generate-types": "wrangler types"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.9",
-    "@astrojs/sitemap": "^3.7.6",
-    "astro": "^7.4.13",
+    "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
     "heic2any": "^0.0.4",
-    "wrangler": "^4.160.0"
+    "wrangler": "^4.171.0"
   },
   "private": true,
   "devDependencies": {

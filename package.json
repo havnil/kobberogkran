@@ -18,16 +18,16 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.9",
-    "@astrojs/sitemap": "^3.7.6",
-    "astro": "^7.4.13",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1",
     "heic2any": "^0.0.4",
-    "wrangler": "^4.160.0"
+    "wrangler": "^4.173.1"
   },
   "private": true,
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@cloudflare/workers-types": "^5.20261112.1",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.2.0",
     "miniflare": "^4.20260730.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
